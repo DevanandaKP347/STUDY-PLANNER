@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Planner — Study Planner</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="header-bg">
+    <div class="header-shape s1"></div>
+    <div class="header-shape s2"></div>
+    <div class="header-shape s3"></div>
+    <div class="header-grid"></div>
+  </div>
+  <div class="header-content">
+    <div class="header-icon">
+      <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="38" height="38" rx="10" fill="rgba(255,255,255,0.18)"/>
+        <path d="M10 12h18M10 19h12M10 26h15" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="28" cy="26" r="4" fill="rgba(255,255,255,0.9)" stroke="white" stroke-width="1.5"/>
+        <path d="M26.5 26l1 1.2 2-2" stroke="#2563eb" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="header-text">
+      <h1>Study Planner</h1>
+      <p>Organise · Focus · Achieve</p>
+    </div>
+    <div class="header-date" id="headerDate"></div>
+  </div>
+</header>
+
+<nav class="navbar">
+  <a href="../index.html">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+    Dashboard
+  </a>
+  <a href="calendar.html">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    Calendar
+  </a>
+  <a href="weekly.html" class="active">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="12" y1="4" x2="12" y2="22"/></svg>
+    Weekly
+  </a>
+  <a href="ai.html">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/><path d="M18 2l4 4-4 4"/><path d="M22 2l-4 4"/></svg>
+    AI Planner
+  </a>
+</nav>
+
+<main class="main">
+
+  <!-- ADD TASK CARD -->
+  <div class="card" style="max-width:700px;">
+    <h2>Add Task to Week</h2>
+    <div class="form-row form-row-4">
+      <div class="form-group">
+        <label for="wkDate">Date</label>
+        <input type="date" id="wkDate">
+      </div>
+      <div class="form-group">
+        <label for="wkStart">Start</label>
+        <input type="time" id="wkStart">
+      </div>
+      <div class="form-group">
+        <label for="wkEnd">End</label>
+        <input type="time" id="wkEnd">
+      </div>
+      <div class="form-group" style="flex:2;">
+        <label for="wkName">Task Name</label>
+        <input type="text" id="wkName" placeholder="e.g. Physics revision">
+      </div>
+    </div>
+    <button onclick="addWeeklyTask()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Add to Planner
+    </button>
+  </div>
+
+  <!-- WEEKLY TABLE -->
+  <div class="card weekly-card">
+    <div class="weekly-header-row">
+      <h2>This Week's Schedule</h2>
+      <span class="week-range" id="weekRange"></span>
+    </div>
+    <div class="weekly-scroll">
+      <div id="weeklyGrid"></div>
+    </div>
+  </div>
+
+</main>
+
+<script src="../js/script.js"></script>
+<script>
+  const d = new Date();
+  document.getElementById('headerDate').textContent =
+    d.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' });
+
+  // Week range label
+  const today = new Date();
+  const sun = new Date(today); sun.setDate(today.getDate() - today.getDay());
+  const sat = new Date(sun); sat.setDate(sun.getDate() + 6);
+  document.getElementById('weekRange').textContent =
+    sun.toLocaleDateString('en-US',{month:'short',day:'numeric'}) + ' – ' +
+    sat.toLocaleDateString('en-US',{month:'short',day:'numeric', year:'numeric'});
+
+  // Pre-fill date to today
+  const wkDate = document.getElementById('wkDate');
+  if (wkDate) wkDate.value = new Date().toISOString().split('T')[0];
+</script>
+
+</body>
+</html>
